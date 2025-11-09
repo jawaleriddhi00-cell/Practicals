@@ -1,0 +1,86 @@
+Write a Python program to manage the borrowing records of books in a library. Implement the following functionalities:
+• Compute the average number of books borrowed by all library members.
+• Find the book with the highest and lowest number of borrowings in the library.
+• Count the number of members who have not borrowed any books (denoted by a borrow count of 0).
+• Display the most frequently borrowed book (i.e., the mode of borrow counts). After performing, determine the time and Space complexity of each operation
+
+def borrow_book(member_ids, book_titles, member_borrow_counts, book_borrow_counts, member_id, book_title):
+    if member_id in member_ids and book_title in book_titles:
+        member_idx = member_ids.index(member_id)
+        book_idx = book_titles.index(book_title)
+        member_borrow_counts[member_idx] += 1
+        book_borrow_counts[book_idx] += 1
+    else:
+        print("Invalid member or book")
+
+def average_books_borrowed(member_borrow_counts):
+    total_books = sum(member_borrow_counts)
+    total_members = len(member_borrow_counts)
+    return total_books / total_members if total_members > 0 else 0.0
+
+def most_and_least_borrowed_books(book_titles, book_borrow_counts):
+    if not any(book_borrow_counts):
+        return None, None
+    max_count = max(book_borrow_counts)
+    min_count = min(book_borrow_counts)
+    most_idx = book_borrow_counts.index(max_count)
+    least_idx = book_borrow_counts.index(min_count)
+    return (book_titles[most_idx], max_count), (book_titles[least_idx], min_count)
+
+def count_members_with_no_borrowings(member_borrow_counts):
+    return member_borrow_counts.count(0)
+
+def most_frequently_borrowed_books(book_titles, book_borrow_counts):
+    if not any(book_borrow_counts):
+        return None
+    max_count = max(book_borrow_counts)
+    return [book_titles[i] for i, count in enumerate(book_borrow_counts) if count == max_count]
+
+# -------------------------------
+# Main Logic
+
+# Input from user
+member_ids = input("Enter member IDs separated by space: ").split()
+book_titles = input("Enter book titles separated by comma: ").split(",")
+book_titles = [title.strip() for title in book_titles]
+
+# Initialize borrow count arrays
+member_borrow_counts = [0] * len(member_ids)
+book_borrow_counts = [0] * len(book_titles)
+
+# Simulate some borrowing
+borrow_book(member_ids, book_titles, member_borrow_counts, book_borrow_counts, "M1", "Python 101")
+borrow_book(member_ids, book_titles, member_borrow_counts, book_borrow_counts, "M2", "Python 101")
+borrow_book(member_ids, book_titles, member_borrow_counts, book_borrow_counts, "M1", "Data Science")
+borrow_book(member_ids, book_titles, member_borrow_counts, book_borrow_counts, "M3", "AI Basics")
+borrow_book(member_ids, book_titles, member_borrow_counts, book_borrow_counts, "M2", "Data Science")
+
+# Display results
+print("Average books borrowed:", average_books_borrowed(member_borrow_counts))
+most, least = most_and_least_borrowed_books(book_titles, book_borrow_counts)
+print("Most borrowed book:", most)
+print("Least borrowed book:", least)
+print("Members with no borrowings:", count_members_with_no_borrowings(member_borrow_counts))
+print("Most frequently borrowed book(s):", most_frequently_borrowed_books(book_titles, book_borrow_counts))
+
+
+END************************************
+
+if we are taking input frm user *******************************
+
+member_id = input("Enter member ID: ")
+book_title = input("Enter book title: ")
+borrow_book(member_ids, book_titles, member_borrow_counts, book_borrow_counts, member_id, book_title)
+
+
+or we are using while loop*******************
+
+
+while True:
+    member_id = input("Enter member ID (or type 'exit' to stop): ")
+    if member_id.lower() == 'exit':
+        break
+    book_title = input("Enter book title: ")
+    borrow_book(member_ids, book_titles, member_borrow_counts, book_borrow_counts, member_id, book_title)
+
+
